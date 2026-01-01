@@ -1,0 +1,7 @@
+{
+  "camera_source": "http://192.168.0.5:8080/video",
+  "camera_type": "front",
+  "version": 28,
+  "last_updated_by": "edge-001",
+  "updated_at": "2025-12-17T17:02:40.844667+00:00"
+}

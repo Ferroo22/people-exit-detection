@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>People Exit Monitor</title>
+  <link rel="stylesheet" href="/ui/css/styles.css" />
+</head>
+<body>
+
+  <!-- FULLSCREEN STREAM -->
+  <div id="stream-container">
+
+    <!-- Phone frame -->
+    <div id="phone-frame">
+      <img id="stream" />
+
+      <!-- CAMERA OVERLAY -->
+      <div id="camera-overlay">
+        Camera not connected yet
+      </div>
+    </div>
+
+    <!-- Toggle button -->
+    <button id="toggle-panel">☰ Exits</button>
+
+  </div>
+
+  <!-- SLIDE-OUT PANEL -->
+  <aside id="panel">
+    <header>
+      <h2>Recent Exits</h2>
+      <button id="close-panel">✕</button>
+
+      <!-- DEVICE STATUS -->
+      <div id="device-status" class="status UNKNOWN">
+        <span class="dot"></span>
+        <span class="label">UNKNOWN</span>
+      </div>
+    </header>
+
+    <table id="exits-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Device</th>
+          <th>Person</th>
+          <th>Snapshot</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </aside>
+
+  <!-- SNAPSHOT MODAL -->
+  <div id="snapshot-modal">
+    <span id="close-modal">✕</span>
+    <img id="modal-img" />
+  </div>
+
+  <script src="/ui/js/app.js"></script>
+</body>
+</html>

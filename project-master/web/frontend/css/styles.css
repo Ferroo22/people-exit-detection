@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #000;
+  overflow: hidden;
+}
+
+/* ---------------- STREAM ---------------- */
+
+#stream-container {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+/* IMPORTANT: relative for overlay */
+#phone-frame {
+  position: relative;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stream {
+  width: min(100vw, 420px);
+  aspect-ratio: 9 / 16;
+  height: auto;
+  max-height: 100vh;
+  display: block;
+  object-fit: contain;
+  background: black;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.6);
+  visibility: hidden;
+}
+
+/* ---------------- CAMERA OVERLAY ---------------- */
+
+#camera-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: none; /* toggled by JS */
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+
+  border-radius: 18px;
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+/* ---------------- TOGGLE BUTTON ---------------- */
+
+#toggle-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0,0,0,.6);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+
+/* ---------------- PANEL ---------------- */
+
+#panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 420px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -10px 0 30px rgba(0,0,0,.25);
+  transform: translateX(100%);
+  transition: transform .3s ease;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+
+#panel.open {
+  transform: translateX(0);
+}
+
+/* ---------- PANEL HEADER ---------- */
+
+#panel header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+#panel header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#close-panel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#exits-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  table-layout: fixed;
+}
+
+/* Scroll container */
+#exits-table tbody {
+  display: block;
+  overflow-y: auto;
+  max-height: calc(100vh - 120px); /* header height */
+}
+
+/* Keep header fixed */
+#exits-table thead,
+#exits-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+
+/* ---------- DEVICE STATUS ---------- */
+
+#panel header #device-status {
+  align-self: flex-start;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+
+  background: #f4f4f5;
+  color: #111;
+}
+
+#panel header #device-status .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status.ONLINE  .dot { background: #22c55e; }
+.status.STALE   .dot { background: #f59e0b; }
+.status.OFFLINE .dot { background: #ef4444; }
+.status.UNKNOWN .dot { background: #9ca3af; }
+
+/* ---------------- TABLE ---------------- */
+
+#panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+td img {
+  max-width: 90px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ---------------- EXIT ANIMATION ---------------- */
+
+tr.new-exit {
+  animation: slideIn 0.4s ease-out;
+  background: #f0f9ff;
+}
+
+.bye {
+  display: inline-block;
+  margin-left: 6px;
+  animation: wave 1s ease-in-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wave {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(20deg); }
+  40%  { transform: rotate(-15deg); }
+  60%  { transform: rotate(20deg); }
+  80%  { transform: rotate(-10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ---------------- MODAL ---------------- */
+
+#snapshot-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+#snapshot-modal.open {
+  display: flex;
+}
+
+#snapshot-modal img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.6);
+}
+
+#close-modal {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+}
