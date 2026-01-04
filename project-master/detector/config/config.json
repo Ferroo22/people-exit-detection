@@ -1,5 +1,5 @@
 {
-  "camera_source": "http://192.168.0.5:8080/video",
+  "camera_source": "http://<your-camera-ip>:8080/video",
   "camera_type": "front",
   "version": 28,
   "last_updated_by": "edge-001",
